@@ -32,6 +32,7 @@ use Exception;
 use Gedmo\Mapping\Annotation as Gedmo;
 use JMS\Serializer\Annotation as JMSA;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 use function assert;
@@ -96,7 +97,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\Valid]
   #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'priorKnowledgeOf')]
   #[ORM\JoinTable(name: 'concepts_prior_knowledge', joinColumns: [new ORM\JoinColumn(name: 'concept_id', referencedColumnName: 'id')], inverseJoinColumns: [new ORM\JoinColumn(name: 'prior_knowledge_id', referencedColumnName: 'id')])]
-  #[ORM\OrderBy(['name' => 'ASC'])]
+  #[ORM\OrderBy(['name' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['review_change'])]
   #[JMSA\Type('ArrayCollection<App\Entity\Concept>')]
@@ -111,7 +112,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\NotNull]
   #[ORM\ManyToMany(targetEntity: LearningOutcome::class, inversedBy: 'concepts')]
   #[ORM\JoinTable(name: 'concepts_learning_outcomes', joinColumns: [new ORM\JoinColumn(name: 'concept_id', referencedColumnName: 'id')], inverseJoinColumns: [new ORM\JoinColumn(name: 'learning_outcome_id', referencedColumnName: 'id')])]
-  #[ORM\OrderBy(['number' => 'ASC'])]
+  #[ORM\OrderBy(['number' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['review_change'])]
   #[JMSA\Type('ArrayCollection<App\Entity\LearningOutcome>')]
@@ -154,7 +155,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\NotNull]
   #[ORM\ManyToMany(targetEntity: ExternalResource::class, inversedBy: 'concepts')]
   #[ORM\JoinTable(name: 'concepts_external_resources', joinColumns: [new ORM\JoinColumn(name: 'concept_id', referencedColumnName: 'id')], inverseJoinColumns: [new ORM\JoinColumn(name: 'external_resource_id', referencedColumnName: 'id')])]
-  #[ORM\OrderBy(['title' => 'ASC'])]
+  #[ORM\OrderBy(['title' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['review_change'])]
   #[JMSA\Type('ArrayCollection<App\Entity\ExternalResource>')]
@@ -165,7 +166,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\NotNull]
   #[ORM\ManyToMany(targetEntity: Contributor::class, inversedBy: 'concepts')]
   #[ORM\JoinTable(name: 'concepts_contributors', joinColumns: [new ORM\JoinColumn(name: 'concept_id', referencedColumnName: 'id')], inverseJoinColumns: [new ORM\JoinColumn(name: 'contributor_id', referencedColumnName: 'id')])]
-  #[ORM\OrderBy(['name' => 'ASC'])]
+  #[ORM\OrderBy(['name' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['review_change'])]
   #[JMSA\Type('ArrayCollection<App\Entity\Contributor>')]
@@ -192,7 +193,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\Valid]
   #[Assert\NotNull]
   #[ORM\OneToMany(mappedBy: 'source', targetEntity: ConceptRelation::class, cascade: ['persist', 'remove'])]
-  #[ORM\OrderBy(['outgoingPosition' => 'ASC'])]
+  #[ORM\OrderBy(['outgoingPosition' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['relations', 'review_change'])]
   #[JMSA\SerializedName('relations')]
@@ -204,7 +205,7 @@ class Concept implements SearchableInterface, ReviewableInterface, IdInterface
   #[Assert\Valid]
   #[Assert\NotNull]
   #[ORM\OneToMany(mappedBy: 'target', targetEntity: ConceptRelation::class, cascade: ['persist', 'remove'])]
-  #[ORM\OrderBy(['incomingPosition' => 'ASC'])]
+  #[ORM\OrderBy(['incomingPosition' => SortDirection::Ascending])]
   #[JMSA\Expose]
   #[JMSA\Groups(['review_change'])]
   #[JMSA\Type('ArrayCollection<App\Entity\ConceptRelation>')]

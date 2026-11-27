@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Contributor> */
 class ContributorRepository extends ServiceEntityRepository
@@ -29,7 +30,7 @@ class ContributorRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('c')
       ->where('c.studyArea = :studyArea')
       ->setParameter('studyArea', $studyArea)
-      ->orderBy('c.name', 'ASC');
+      ->orderBy('c.name', SortDirection::Ascending);
   }
 
   /**

@@ -7,6 +7,7 @@ use App\Entity\Tag;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Tag> */
 class TagRepository extends ServiceEntityRepository
@@ -45,6 +46,6 @@ class TagRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('t')
       ->where('t.studyArea = :studyArea')
       ->setParameter('studyArea', $studyArea)
-      ->orderBy('t.name', 'ASC');
+      ->orderBy('t.name', SortDirection::Ascending);
   }
 }

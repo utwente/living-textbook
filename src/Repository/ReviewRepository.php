@@ -6,6 +6,7 @@ use App\Entity\Review;
 use App\Entity\StudyArea;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Review> */
 class ReviewRepository extends ServiceEntityRepository
@@ -25,7 +26,7 @@ class ReviewRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('r')
       ->where('r.studyArea = :studyArea')
       ->andWhere('r.approvedAt IS NULL')
-      ->orderBy('r.requestedReviewAt', 'ASC')
+      ->orderBy('r.requestedReviewAt', SortDirection::Ascending)
       ->setParameter('studyArea', $studyArea)
       ->getQuery()->getResult();
   }
@@ -40,7 +41,7 @@ class ReviewRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('r')
       ->where('r.studyArea = :studyArea')
       ->andWhere('r.approvedAt IS NOT NULL')
-      ->orderBy('r.approvedAt', 'ASC')
+      ->orderBy('r.approvedAt', SortDirection::Ascending)
       ->setParameter('studyArea', $studyArea)
       ->getQuery()->getResult();
   }

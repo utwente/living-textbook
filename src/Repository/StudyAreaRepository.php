@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
@@ -70,9 +71,9 @@ class StudyAreaRepository extends ServiceEntityRepository
         // Special hidden select to move null groups to the end of the query result
         // https://stackoverflow.com/questions/12652034/how-can-i-order-by-null-in-dql
       ->addSelect('CASE WHEN g.name IS NULL THEN 1 ELSE 0 END HIDDEN _isFieldNull')
-      ->orderBy('_isFieldNull', 'ASC')
-      ->addOrderBy('g.name', 'ASC')
-      ->addOrderBy('sa.name', 'ASC');
+      ->orderBy('_isFieldNull', SortDirection::Ascending)
+      ->addOrderBy('g.name', SortDirection::Ascending)
+      ->addOrderBy('sa.name', SortDirection::Ascending);
 
     // Return everything for super admins
     if ($this->tokenStorage->getToken() && $this->authorizationChecker->isGranted('ROLE_SUPER_ADMIN')) {

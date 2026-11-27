@@ -7,6 +7,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Help> */
 class HelpRepository extends ServiceEntityRepository
@@ -25,7 +26,7 @@ class HelpRepository extends ServiceEntityRepository
   public function getCurrent(): Help
   {
     return $this->createQueryBuilder('h')
-      ->orderBy('h.createdAt', 'DESC')
+      ->orderBy('h.createdAt', SortDirection::Descending)
       ->setMaxResults(1)
       ->getQuery()->getSingleResult();
   }

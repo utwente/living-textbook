@@ -6,6 +6,7 @@ use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<User> */
 class UserRepository extends ServiceEntityRepository
@@ -18,7 +19,7 @@ class UserRepository extends ServiceEntityRepository
   /** Retrieve fallback users. */
   public function getFallbackUsers(): array
   {
-    return $this->findBy(['isOidc' => false], ['username' => 'ASC']);
+    return $this->findBy(['isOidc' => false], ['username' => SortDirection::Ascending]);
   }
 
   /**

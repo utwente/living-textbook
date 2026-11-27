@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<ExternalResource> */
 class ExternalResourceRepository extends ServiceEntityRepository
@@ -28,7 +29,7 @@ class ExternalResourceRepository extends ServiceEntityRepository
   public function findForStudyAreaOrderedByTitle(StudyArea $studyArea): mixed
   {
     return $this->findForStudyAreaQb($studyArea)
-      ->orderBy('er.title', 'ASC')
+      ->orderBy('er.title', SortDirection::Ascending)
       ->getQuery()->getResult();
   }
 
@@ -37,7 +38,7 @@ class ExternalResourceRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('er')
       ->where('er.studyArea = :studyArea')
       ->setParameter('studyArea', $studyArea)
-      ->orderBy('er.title', 'ASC');
+      ->orderBy('er.title', SortDirection::Ascending);
   }
 
   /**

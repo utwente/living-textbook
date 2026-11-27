@@ -9,6 +9,7 @@ use App\Form\Type\SaveType;
 use App\Repository\ConceptRepository;
 use App\Repository\StudyAreaRepository;
 use Override;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\AbstractType;
@@ -100,7 +101,7 @@ class DuplicateType extends AbstractType
         'query_builder' => static fn (ConceptRepository $cr) => $cr->createQueryBuilder('c')
           ->where('c.studyArea = :studyArea')
           ->setParameter('studyArea', $currentStudyArea)
-          ->orderBy('c.name', 'ASC'),
+          ->orderBy('c.name', SortDirection::Ascending),
       ])
       ->add(self::SELECT_ALL, CheckboxType::class, [
         'label'    => 'data.select-all',

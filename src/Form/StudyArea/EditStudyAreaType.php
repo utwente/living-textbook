@@ -12,6 +12,7 @@ use App\Repository\TagRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Override;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\AbstractType;
@@ -64,7 +65,7 @@ class EditStudyAreaType extends AbstractType
           'choice_label'  => 'name',
           'select2'       => true,
           'query_builder' => static fn (StudyAreaGroupRepository $repo): QueryBuilder => $repo->createQueryBuilder('sag')
-            ->orderBy('sag.name', 'ASC'),
+            ->orderBy('sag.name', SortDirection::Ascending),
         ]);
     }
 
