@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5fbc7259a322250847032ec55b3c532e",
+    "content-hash": "a737f34455aa71ffb0fb378cffad05f2",
     "packages": [
         {
             "name": "bobv/latex-bundle",
@@ -15282,10 +15282,12 @@
         "ext-apcu": "*",
         "ext-curl": "*",
         "ext-dom": "*",
+        "ext-hash": "*",
         "ext-iconv": "*",
         "ext-json": "*",
         "ext-libxml": "*",
         "ext-mbstring": "*",
+        "ext-random": "*",
         "ext-sysvsem": "*"
     },
     "platform-dev": {},
