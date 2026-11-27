@@ -902,6 +902,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Controller/UploadsController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$orderBy of method Doctrine\\\\Bundle\\\\DoctrineBundle\\\\Repository\\\\ServiceEntityRepository\\<App\\\\Entity\\\\StudyArea\\>\\:\\:findBy\\(\\) expects array\\<string, \'ASC\'\\|\'asc\'\\|\'DESC\'\\|\'desc\'\\>\\|null, array\\{name\\: SortDirection\\:\\:Ascending\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Controller/UserController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'_route\' on non\\-empty\\-array\\|true\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -2366,6 +2372,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Repository/RelationTypeRepository.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$orderBy of method Doctrine\\\\Bundle\\\\DoctrineBundle\\\\Repository\\\\ServiceEntityRepository\\<App\\\\Entity\\\\StudyAreaGroup\\>\\:\\:findBy\\(\\) expects array\\<string, \'ASC\'\\|\'asc\'\\|\'DESC\'\\|\'desc\'\\>\\|null, array\\{name\\: SortDirection\\:\\:Ascending\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Repository/StudyAreaGroupRepository.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method App\\\\Repository\\\\TagRepository\\:\\:findForStudyArea\\(\\) has parameter \\$ids with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -2392,6 +2404,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method App\\\\Repository\\\\UserRepository\\:\\:getUsersForEmails\\(\\) has parameter \\$emails with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Repository/UserRepository.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$orderBy of method Doctrine\\\\Bundle\\\\DoctrineBundle\\\\Repository\\\\ServiceEntityRepository\\<App\\\\Entity\\\\User\\>\\:\\:findBy\\(\\) expects array\\<string, \'ASC\'\\|\'asc\'\\|\'DESC\'\\|\'desc\'\\>\\|null, array\\{username\\: SortDirection\\:\\:Ascending\\} given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Repository/UserRepository.php',
 ];
