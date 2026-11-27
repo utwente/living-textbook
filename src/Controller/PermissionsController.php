@@ -423,7 +423,7 @@ class PermissionsController extends AbstractController
     }
 
     // Retrieve the user groups this user is in
-    $userGroups = $studyArea->getUserGroups()->filter(static fn (UserGroup $userGroup) => $userGroup->getUsers()->contains($user));
+    $userGroups = $studyArea->getUserGroups()->filter(static fn (UserGroup $userGroup): bool => $userGroup->getUsers()->contains($user));
     if (count($userGroups) === 0) {
       $this->addFlash('notice', $trans->trans('permissions.remove-not-possible', [
         '%user%' => $user->getDisplayName(),
