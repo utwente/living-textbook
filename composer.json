@@ -19,7 +19,6 @@
         "bobv/latex-bundle": "7.2.0",
         "caxy/php-htmldiff": "0.1.17",
         "doctrine/collections": "3.1.1",
-        "doctrine/common": "3.5.0",
         "doctrine/dbal": "4.6.0",
         "doctrine/doctrine-bundle": "3.4.2",
         "doctrine/doctrine-migrations-bundle": "4.0.1",
