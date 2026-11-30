@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a93a70ada037dd28a2f1ea0013c5292",
+    "content-hash": "235f32e87a31788a20c0d69b8ebadefe",
     "packages": [
         {
             "name": "bobv/latex-bundle",
@@ -1527,16 +1527,16 @@
         },
         {
             "name": "drenso/symfony-deployer-bundle",
-            "version": "2.5.2",
+            "version": "2.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drenso/symfony-deployer.git",
-                "reference": "8950ee4ca7f303b439751300a1f46e9610804bc9"
+                "reference": "9ace412fed95695e2c0b4f80c72a85714d73178a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drenso/symfony-deployer/zipball/8950ee4ca7f303b439751300a1f46e9610804bc9",
-                "reference": "8950ee4ca7f303b439751300a1f46e9610804bc9",
+                "url": "https://api.github.com/repos/drenso/symfony-deployer/zipball/9ace412fed95695e2c0b4f80c72a85714d73178a",
+                "reference": "9ace412fed95695e2c0b4f80c72a85714d73178a",
                 "shasum": ""
             },
             "require": {
@@ -1598,7 +1598,7 @@
             ],
             "support": {
                 "issues": "https://github.com/drenso/symfony-deployer/issues",
-                "source": "https://github.com/drenso/symfony-deployer/tree/2.5.2"
+                "source": "https://github.com/drenso/symfony-deployer/tree/2.5.3"
             },
             "funding": [
                 {
@@ -1606,8 +1606,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T08:42:03+00:00",
-            "published-time": "2026-11-30T08:43:24+00:00"
+            "time": "2026-11-30T10:45:53+00:00",
+            "published-time": "2026-11-30T10:46:09+00:00"
         },
         {
             "name": "drenso/symfony-oidc-bundle",
