@@ -9,6 +9,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Drenso\Shared\Database\RepositoryTraits\FindIdsTrait;
 use InvalidArgumentException;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Concept> */
 class ConceptRepository extends ServiceEntityRepository
@@ -31,7 +32,7 @@ class ConceptRepository extends ServiceEntityRepository
     $qb = $this->createQueryBuilder('c')
       ->where('c.studyArea = :studyArea')
       ->setParameter(':studyArea', $studyArea)
-      ->orderBy('c.name', 'ASC');
+      ->orderBy('c.name', SortDirection::Ascending);
 
     if ($conceptsOnly) {
       $qb->andWhere('c.instance = false');

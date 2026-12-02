@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 use function array_walk;
 
@@ -30,7 +31,7 @@ class LearningOutcomeRepository extends ServiceEntityRepository
   public function findForStudyAreaOrderedByName(StudyArea $studyArea): mixed
   {
     return $this->findForStudyAreaQb($studyArea)
-      ->orderBy('lo.name', 'ASC')
+      ->orderBy('lo.name', SortDirection::Ascending)
       ->getQuery()->getResult();
   }
 
@@ -39,7 +40,7 @@ class LearningOutcomeRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('lo')
       ->where('lo.studyArea = :studyArea')
       ->setParameter('studyArea', $studyArea)
-      ->orderBy('lo.number', 'ASC');
+      ->orderBy('lo.number', SortDirection::Ascending);
   }
 
   /**

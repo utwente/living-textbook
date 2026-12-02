@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Drenso\Shared\Interfaces\IdInterface;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 use function count;
@@ -34,7 +35,7 @@ class Review implements IdInterface
   #[Assert\NotNull]
   #[Assert\Count(min: 1)]
   #[ORM\OneToMany(mappedBy: 'review', targetEntity: PendingChange::class, cascade: ['remove'])]
-  #[ORM\OrderBy(['objectType' => 'ASC', 'changeType' => 'ASC'])]
+  #[ORM\OrderBy(['objectType' => SortDirection::Ascending, 'changeType' => SortDirection::Ascending])]
   private Collection $pendingChanges;
 
   /** The owner of the pending change (aka, the user who created it). */

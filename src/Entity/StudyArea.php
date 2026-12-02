@@ -354,7 +354,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $users = array_merge(...$editorGroup->map(static fn (UserGroup $userGroup) => $userGroup->getUsers()->toArray())->toArray());
+    $users = array_merge(...$editorGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getUsers()->toArray())->toArray());
     usort($users, User::sortOnDisplayName(...));
 
     return $users;
@@ -373,7 +373,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $userGroupEmails = array_merge(...$editorGroup->map(static fn (UserGroup $userGroup) => $userGroup->getEmails()->toArray())->toArray());
+    $userGroupEmails = array_merge(...$editorGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getEmails()->toArray())->toArray());
     usort($userGroupEmails, UserGroupEmail::sortOnEmail(...));
 
     return $userGroupEmails;
@@ -392,7 +392,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $users = array_merge(...$reviewGroup->map(static fn (UserGroup $userGroup) => $userGroup->getUsers()->toArray())->toArray());
+    $users = array_merge(...$reviewGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getUsers()->toArray())->toArray());
     usort($users, User::sortOnDisplayName(...));
 
     return $users;
@@ -411,7 +411,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $userGroupEmails = array_merge(...$reviewGroup->map(static fn (UserGroup $userGroup) => $userGroup->getEmails()->toArray())->toArray());
+    $userGroupEmails = array_merge(...$reviewGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getEmails()->toArray())->toArray());
     usort($userGroupEmails, UserGroupEmail::sortOnEmail(...));
 
     return $userGroupEmails;
@@ -430,7 +430,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $users = array_merge(...$viewerGroup->map(static fn (UserGroup $userGroup) => $userGroup->getUsers()->toArray())->toArray());
+    $users = array_merge(...$viewerGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getUsers()->toArray())->toArray());
     usort($users, User::sortOnDisplayName(...));
 
     return $users;
@@ -449,7 +449,7 @@ class StudyArea implements Stringable, IdInterface
       return [];
     }
 
-    $userGroupEmails = array_merge(...$viewerGroup->map(static fn (UserGroup $userGroup) => $userGroup->getEmails()->toArray())->toArray());
+    $userGroupEmails = array_merge(...$viewerGroup->map(static fn (UserGroup $userGroup): array => $userGroup->getEmails()->toArray())->toArray());
     usort($userGroupEmails, UserGroupEmail::sortOnEmail(...));
 
     return $userGroupEmails;

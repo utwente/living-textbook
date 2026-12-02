@@ -17,6 +17,7 @@ use App\Repository\UserProtoRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Random\RandomException;
+use SortDirection;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -319,7 +320,7 @@ class UserController extends AbstractController
     }
 
     // Get owned study areas
-    $studyAreas = $studyAreaRepository->findBy(['owner' => $user], ['name' => 'ASC']);
+    $studyAreas = $studyAreaRepository->findBy(['owner' => $user], ['name' => SortDirection::Ascending]);
 
     $form = $this->createForm(RemoveType::class, null, [
       'cancel_route' => 'app_user_fallbacklist',

@@ -8,6 +8,7 @@ use App\Form\Type\SaveType;
 use App\Repository\StudyAreaRepository;
 use Doctrine\ORM\QueryBuilder;
 use Override;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -40,7 +41,7 @@ class StudyAreaGroupType extends AbstractType
               ->setParameter('group', $studyAreaGroup);
           }
 
-          $qb->orderBy('s.name', 'ASC');
+          $qb->orderBy('s.name', SortDirection::Ascending);
 
           return $qb;
         },

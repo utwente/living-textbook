@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NoResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<RelationType> */
 class RelationTypeRepository extends ServiceEntityRepository
@@ -28,7 +29,7 @@ class RelationTypeRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('rt')
       ->where('rt.studyArea = :studyArea')
       ->andWhere('rt.deletedAt IS NULL')
-      ->orderBy('rt.name', 'ASC')
+      ->orderBy('rt.name', SortDirection::Ascending)
       ->setParameter('studyArea', $studyArea);
   }
 

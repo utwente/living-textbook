@@ -6,6 +6,7 @@ use App\Entity\StudyAreaGroup;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<StudyAreaGroup> */
 class StudyAreaGroupRepository extends ServiceEntityRepository
@@ -19,6 +20,6 @@ class StudyAreaGroupRepository extends ServiceEntityRepository
   #[Override]
   public function findAll(): array
   {
-    return $this->findBy([], ['name' => 'ASC']);
+    return $this->findBy([], ['name' => SortDirection::Ascending]);
   }
 }

@@ -11,6 +11,7 @@ use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 use function array_values;
 use function count;
@@ -28,7 +29,7 @@ class LearningPathRepository extends ServiceEntityRepository
   public function findForStudyArea(StudyArea $studyArea): mixed
   {
     return $this->findForStudyAreaQb($studyArea)
-      ->orderBy('lp.name', 'ASC')
+      ->orderBy('lp.name', SortDirection::Ascending)
       ->getQuery()->getResult();
   }
 

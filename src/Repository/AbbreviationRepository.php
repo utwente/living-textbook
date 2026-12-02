@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<Abbreviation> */
 class AbbreviationRepository extends ServiceEntityRepository
@@ -29,7 +30,7 @@ class AbbreviationRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('a')
       ->where('a.studyArea = :studyArea')
       ->setParameter('studyArea', $studyArea)
-      ->orderBy('a.abbreviation', 'ASC');
+      ->orderBy('a.abbreviation', SortDirection::Ascending);
   }
 
   /** @throws NonUniqueResultException */

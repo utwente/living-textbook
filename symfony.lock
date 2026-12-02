@@ -8,9 +8,6 @@
     "doctrine/collections": {
         "version": "v1.5.0"
     },
-    "doctrine/common": {
-        "version": "v2.8.1"
-    },
     "doctrine/dbal": {
         "version": "v2.6.3"
     },
@@ -234,9 +231,6 @@
     },
     "paragonie/constant_time_encoding": {
         "version": "v2.5.0"
-    },
-    "paragonie/random_compat": {
-        "version": "v9.99.100"
     },
     "phar-io/manifest": {
         "version": "2.0.3"

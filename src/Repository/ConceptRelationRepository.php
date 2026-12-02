@@ -11,6 +11,7 @@ use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Drenso\Shared\Database\RepositoryTraits\FindIdsTrait;
+use SortDirection;
 
 /** @extends ServiceEntityRepository<ConceptRelation> */
 class ConceptRelationRepository extends ServiceEntityRepository
@@ -69,7 +70,7 @@ class ConceptRelationRepository extends ServiceEntityRepository
     return $this->createQueryBuilder('cr')
       ->join('cr.source', 'c')
       ->where('cr.relationType = :relationType')
-      ->orderBy('c.name', 'ASC')
+      ->orderBy('c.name', SortDirection::Ascending)
       ->setParameter('relationType', $relationType);
   }
 

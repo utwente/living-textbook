@@ -9,6 +9,7 @@ use App\Repository\ConceptRepository;
 use App\Repository\RelationTypeRepository;
 use Doctrine\ORM\QueryBuilder;
 use Override;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
@@ -123,7 +124,7 @@ class ConceptRelationType extends AbstractType
         'query_builder' => static fn (ConceptRepository $repo) => $repo->createQueryBuilder('c')
           ->where('c.id != :id')
           ->andWhere('c.studyArea = :studyArea')
-          ->orderBy('c.name', 'ASC')
+          ->orderBy('c.name', SortDirection::Ascending)
           ->setParameter('id', $concept->getId() ?? 0)
           ->setParameter('studyArea', $concept->getStudyArea()),
       ]);
