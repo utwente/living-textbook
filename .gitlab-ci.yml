@@ -26,6 +26,8 @@ variables:
   YAMLLINT_DIRECTORIES: config
   YAMLLINT_VERSION: 1.0.0
   NPM_AUDIT_EXCLUDE_LIST: ""
+  # renovate: datasource=docker depName=getsentry/sentry-cli
+  SENTRY_CLI_VERSION: 3.8.2
 
 # Prepare
 install-dependencies:
@@ -475,7 +477,7 @@ action-security-check:
 # Sentry
 sentry-release-staging:
   stage: sentry
-  image: getsentry/sentry-cli
+  image: "getsentry/sentry-cli:${SENTRY_CLI_VERSION}"
   dependencies: []
   script:
     - sentry-cli releases new -p ${SENTRY_PROJECT} ${SENTRY_PROJECT}@${CI_COMMIT_SHA:0:8}
@@ -488,7 +490,7 @@ sentry-release-staging:
 
 sentry-release-production:
   stage: sentry
-  image: getsentry/sentry-cli
+  image: "getsentry/sentry-cli:${SENTRY_CLI_VERSION}"
   dependencies: []
   script:
     - sentry-cli releases finalize ${SENTRY_PROJECT}@${CI_COMMIT_SHA:0:8}
