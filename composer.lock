@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b001a9d4159f14e2d6498bde8b2822b",
+    "content-hash": "6ba34fbe4bac46a0273b83e518edf44f",
     "packages": [
         {
             "name": "bobv/latex-bundle",
@@ -12558,16 +12558,16 @@
         },
         {
             "name": "phpstan/phpstan-doctrine",
-            "version": "2.1.4",
+            "version": "2.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-doctrine.git",
-                "reference": "c4c6c9eacb515af241ada0552fc564428bded5ea"
+                "reference": "c2b97f70ea0661b34926b3375a6bc900d66988b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-doctrine/zipball/c4c6c9eacb515af241ada0552fc564428bded5ea",
-                "reference": "c4c6c9eacb515af241ada0552fc564428bded5ea",
+                "url": "https://api.github.com/repos/phpstan/phpstan-doctrine/zipball/c2b97f70ea0661b34926b3375a6bc900d66988b5",
+                "reference": "c2b97f70ea0661b34926b3375a6bc900d66988b5",
                 "shasum": ""
             },
             "require": {
@@ -12629,10 +12629,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-doctrine/issues",
-                "source": "https://github.com/phpstan/phpstan-doctrine/tree/2.1.4"
+                "source": "https://github.com/phpstan/phpstan-doctrine/tree/2.1.6"
             },
-            "time": "2026-12-03T17:06:01+00:00",
-            "published-time": "2026-12-03T17:07:19+00:00"
+            "time": "2026-12-07T13:43:22+00:00",
+            "published-time": "2026-12-07T13:51:15+00:00"
         },
         {
             "name": "phpstan/phpstan-phpunit",
