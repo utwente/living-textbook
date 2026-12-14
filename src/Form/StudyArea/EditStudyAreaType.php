@@ -51,7 +51,7 @@ class EditStudyAreaType extends AbstractType
         'label'                     => 'study-area.access-type',
         'help'                      => 'study-area.access-type-change-note',
         'choices'                   => $studyArea->getAvailableAccessTypes($this->security, $this->em),
-        'choice_label'              => static fn ($value) => u((string)$value)->title(),
+        'choice_label'              => static fn (string $value): string => u($value)->title()->toString(),
         'choice_translation_domain' => false,
         'select2'                   => true,
       ]);
@@ -161,9 +161,10 @@ class EditStudyAreaType extends AbstractType
           'required' => false,
         ])
         ->add('exportUrl', UrlType::class, [
-          'label'    => 'study-area.export-url',
-          'help'     => 'study-area.export-url-help',
-          'required' => false,
+          'label'            => 'study-area.export-url',
+          'help'             => 'study-area.export-url-help',
+          'required'         => false,
+          'default_protocol' => null,
         ]);
     }
 

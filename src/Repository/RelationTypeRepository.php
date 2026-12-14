@@ -52,7 +52,7 @@ class RelationTypeRepository extends ServiceEntityRepository
         ->setStudyArea($studyArea)
         ->setName($name);
       $this->getEntityManager()->persist($foundRelation);
-      $this->getEntityManager()->flush($foundRelation);
+      $this->getEntityManager()->flush();
     }
 
     return $foundRelation;

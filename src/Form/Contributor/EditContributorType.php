@@ -46,9 +46,10 @@ class EditContributorType extends AbstractType
         'pending_change_info' => $pendingChangeObjectInfo,
       ])
       ->add('url', UrlType::class, [
-        'label'    => 'contributor.url',
-        'required' => false,
-        'disabled' => in_array('url', $disabled_fields),
+        'label'            => 'contributor.url',
+        'required'         => false,
+        'disabled'         => in_array('url', $disabled_fields),
+        'default_protocol' => null,
       ])
       ->add('url_review', DisplayPendingChangeType::class, [
         'field'               => 'url',

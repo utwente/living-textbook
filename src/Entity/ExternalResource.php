@@ -59,7 +59,7 @@ class ExternalResource implements SearchableInterface, StudyAreaFilteredInterfac
   #[JMSA\Type('string')]
   private ?string $description = null;
 
-  #[Assert\Url]
+  #[Assert\Url(requireTld: true)]
   #[Assert\Length(max: 512)]
   #[ORM\Column(name: 'url', length: 512, nullable: true)]
   #[JMSA\Groups(['Default', 'review_change'])]

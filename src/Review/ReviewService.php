@@ -177,7 +177,7 @@ class ReviewService
 
     // Store the pending change
     $this->entityManager->persist($pendingChange);
-    $this->entityManager->flush($pendingChange);
+    $this->entityManager->flush();
 
     // Add flash notification about the review change
     $this->addFlash('notice', $this->translator->trans('review.saved-for-review'));
@@ -237,8 +237,8 @@ class ReviewService
     }
 
     // Store the updated pending change
-    $this->entityManager->flush($pendingChange);
-    $this->entityManager->flush($review);
+    $this->entityManager->flush();
+    $this->entityManager->flush();
 
     // Add flash notification about the review change
     $this->addFlash('notice', $this->translator->trans('review.saved-for-review'));

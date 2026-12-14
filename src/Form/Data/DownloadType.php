@@ -24,10 +24,11 @@ class DownloadType extends AbstractType
     if ($options['url_export_enabled']) {
       $builder
         ->add('exportUrl', UrlType::class, [
-          'label'    => 'study-area.export-url',
-          'help'     => 'study-area.export-url-help',
-          'required' => true,
-          'data'     => $options['export_url'] ?? null,
+          'label'            => 'study-area.export-url',
+          'help'             => 'study-area.export-url-help',
+          'required'         => true,
+          'data'             => $options['export_url'] ?? null,
+          'default_protocol' => null,
         ])
         ->add('httpMethod', ChoiceType::class, [
           'label'    => 'study-area.export-url-http-method',
