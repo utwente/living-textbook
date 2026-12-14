@@ -98,7 +98,7 @@
     },
     "require-dev": {
         "drenso/symfony-shared-phpstan": "1.0.1",
-        "friendsofphp/php-cs-fixer": "3.95.32",
+        "friendsofphp/php-cs-fixer": "3.95.33",
         "phpstan/extension-installer": "1.4.4",
         "phpstan/phpstan": "2.4.0",
         "phpstan/phpstan-doctrine": "2.1.6",
