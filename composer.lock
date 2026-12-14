@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ac02e869012dfc8847ae199d1900f78e",
+    "content-hash": "68e547a117fbf79d874a99c815a5b7e0",
     "packages": [
         {
             "name": "bobv/latex-bundle",
-            "version": "v7.2.0",
+            "version": "v7.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bobvandevijver/latex-bundle.git",
-                "reference": "14c043467509f6e88fbb00f054b8eb88ee0547d7"
+                "reference": "75c6887aba1a25d43743f3bc1031c5a54bb287f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bobvandevijver/latex-bundle/zipball/14c043467509f6e88fbb00f054b8eb88ee0547d7",
-                "reference": "14c043467509f6e88fbb00f054b8eb88ee0547d7",
+                "url": "https://api.github.com/repos/bobvandevijver/latex-bundle/zipball/75c6887aba1a25d43743f3bc1031c5a54bb287f4",
+                "reference": "75c6887aba1a25d43743f3bc1031c5a54bb287f4",
                 "shasum": ""
             },
             "require": {
@@ -77,7 +77,7 @@
             ],
             "support": {
                 "issues": "https://github.com/bobvandevijver/latex-bundle/issues",
-                "source": "https://github.com/bobvandevijver/latex-bundle/tree/v7.2.0"
+                "source": "https://github.com/bobvandevijver/latex-bundle/tree/v7.3.2"
             },
             "funding": [
                 {
@@ -85,8 +85,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-07-29T09:03:16+00:00",
-            "published-time": "2026-07-29T09:05:11+00:00"
+            "time": "2026-12-03T22:01:09+00:00",
+            "published-time": "2026-12-03T22:01:39+00:00"
         },
         {
             "name": "caxy/php-htmldiff",
