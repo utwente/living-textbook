@@ -18,7 +18,7 @@ class ExportTypeDto
 
     #[Assert\NotNull(groups: [self::GROUP_EXPORT])]
     #[Assert\Length(max: 512)]
-    #[Assert\Url(groups: [self::GROUP_EXPORT])]
+    #[Assert\Url(groups: [self::GROUP_EXPORT], requireTld: true)]
     public ?string $exportUrl = null,
 
     #[Assert\Choice(choices: self::METHODS, groups: [self::GROUP_EXPORT])]

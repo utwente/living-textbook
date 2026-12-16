@@ -45,9 +45,10 @@ class EditExternalResourceType extends AbstractType
         'pending_change_info' => $pendingChangeObjectInfo,
       ])
       ->add('url', UrlType::class, [
-        'label'    => 'external-resource.url',
-        'required' => false,
-        'disabled' => in_array('url', $disabledFields),
+        'label'            => 'external-resource.url',
+        'required'         => false,
+        'disabled'         => in_array('url', $disabledFields),
+        'default_protocol' => null,
       ])
       ->add('url_review', DisplayPendingChangeType::class, [
         'field'               => 'url',

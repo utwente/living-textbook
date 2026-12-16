@@ -14,7 +14,7 @@ services:
       DATABASE_URL: 'mysql://ltb:%database_password%@db:3306/ltb'
       PRODUCTION_SERVER: 'false'
       TRUSTED_PROXIES: 10.9.8.1
-      HTTP_HOST: 'localhost:10443'
+      LTB_HTTP_HOST: 'localhost:10443'
     depends_on:
       - db
     networks:
@@ -36,7 +36,7 @@ services:
       - ltb-network
 
   db:
-    image: mariadb:10.11.19
+    image: mariadb:10.11.20
     command: [ '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci' ]
     restart: always
     environment:

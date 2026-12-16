@@ -16,7 +16,7 @@ class UserGroupEmail
   #[Assert\NotNull]
   #[ORM\Id]
   #[ORM\ManyToOne(inversedBy: 'emails')]
-  #[ORM\JoinColumn(name: 'user_group_id', referencedColumnName: 'id', nullable: false)]
+  #[ORM\JoinColumn(name: 'user_group_id', referencedColumnName: 'id')]
   private ?UserGroup $userGroup = null;
 
   #[Assert\NotBlank]

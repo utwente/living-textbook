@@ -2498,12 +2498,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Repository/PendingChangeRepository.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Doctrine\\\\Persistence\\\\ObjectManager\\:\\:flush\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Repository/RelationTypeRepository.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$orderBy of method Doctrine\\\\Bundle\\\\DoctrineBundle\\\\Repository\\\\ServiceEntityRepository\\<App\\\\Entity\\\\StudyAreaGroup\\>\\:\\:findBy\\(\\) expects array\\<string, \'ASC\'\\|\'asc\'\\|\'DESC\'\\|\'desc\'\\>\\|null, array\\{name\\: SortDirection\\:\\:Ascending\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2651,12 +2645,6 @@ $ignoreErrors[] = [
 	'message' => '#^Method App\\\\Review\\\\ReviewService\\:\\:determineChangedFieldsFromSnapshot\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/src/Review/ReviewService.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Doctrine\\\\Persistence\\\\ObjectManager\\:\\:flush\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 3,
 	'path' => __DIR__ . '/src/Review/ReviewService.php',
 ];
 $ignoreErrors[] = [

@@ -181,7 +181,7 @@ class StudyArea implements Stringable, IdInterface
   private bool $urlExportEnabled = false;
 
   /** The URL to export the study area to. */
-  #[Assert\Url]
+  #[Assert\Url(requireTld: true)]
   #[Assert\Length(max: 512)]
   #[ORM\Column(length: 512, nullable: true)]
   #[JMSA\Type('string')]

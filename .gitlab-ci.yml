@@ -14,7 +14,7 @@ workflow:
 
 variables:
   # renovate: datasource=github-releases depName=maglnet/ComposerRequireChecker
-  COMPOSER_REQUIRE_CHECKER_VERSION: 4.24.0
+  COMPOSER_REQUIRE_CHECKER_VERSION: 4.25.0
   # renovate: datasource=github-releases depName=composer-unused/composer-unused
   COMPOSER_UNUSED_VERSION: 0.9.9
   DRENSO_PHP_VERSION: 8.5
@@ -26,6 +26,8 @@ variables:
   YAMLLINT_DIRECTORIES: config
   YAMLLINT_VERSION: 1.0.0
   NPM_AUDIT_EXCLUDE_LIST: ""
+  # renovate: datasource=docker depName=getsentry/sentry-cli
+  SENTRY_CLI_VERSION: 3.8.2
 
 # Prepare
 install-dependencies:
@@ -57,13 +59,13 @@ install-dependencies:
     - cp .secrets.json.dist .secrets.json
     - >- # Fix for http-host used in fos-js routing
       if [[ "$CI_COMMIT_REF_NAME" == "main" ]]; then
-        export HTTP_HOST="${STAGING_HOST}"
+        export LTB_HTTP_HOST="${STAGING_HOST}"
       elif [[ "$CI_COMMIT_REF_NAME" == "research" ]]; then
-        export HTTP_HOST="${RESEARCH_HOST}"
+        export LTB_HTTP_HOST="${RESEARCH_HOST}"
       else
-        export HTTP_HOST="${PRODUCTION_HOST}"
+        export LTB_HTTP_HOST="${PRODUCTION_HOST}"
       fi
-    - "sed -i \"s/HTTP_HOST=.*/HTTP_HOST=${HTTP_HOST}/g\" .env" # Set HTTP_HOST in env file, as env only no longer works
+    - "sed -i \"s/LTB_HTTP_HOST=.*/LTB_HTTP_HOST=${HTTP_HOST}/g\" .env" # Set LTB_HTTP_HOST in env file, as env only no longer works
     - if [ -z ${COMPOSER_USER+x} ]; then echo "COMPOSER_USER not set, skipping composer auth configuration" ; else composer config http-basic.composer.drenso.dev ${COMPOSER_USER} ${COMPOSER_PASSWORD}; fi
   script:
     - composer validate --no-check-all
@@ -478,7 +480,7 @@ action-security-check:
 # Sentry
 sentry-release-staging:
   stage: sentry
-  image: getsentry/sentry-cli
+  image: "getsentry/sentry-cli:${SENTRY_CLI_VERSION}"
   dependencies: []
   script:
     - sentry-cli releases new -p ${SENTRY_PROJECT} ${SENTRY_PROJECT}@${CI_COMMIT_SHA:0:8}
@@ -491,7 +493,7 @@ sentry-release-staging:
 
 sentry-release-production:
   stage: sentry
-  image: getsentry/sentry-cli
+  image: "getsentry/sentry-cli:${SENTRY_CLI_VERSION}"
   dependencies: []
   script:
     - sentry-cli releases finalize ${SENTRY_PROJECT}@${CI_COMMIT_SHA:0:8}

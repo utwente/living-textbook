@@ -42,8 +42,8 @@ following environment variables depending on your environment.
 #### LTB env (prod only)
 
 | Env         | Description                                                                                 |
-|-------------|---------------------------------------------------------------------------------------------|
-| `HTTP_HOST` | Set this to the host you will be serving the application from, such as `ltb.itc.utwente.nl` |
+|-----------------|---------------------------------------------------------------------------------------------|
+| `LTB_HTTP_HOST` | Set this to the host you will be serving the application from, such as `ltb.itc.utwente.nl` |
 
 #### Secrets
 
