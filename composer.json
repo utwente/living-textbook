@@ -16,7 +16,7 @@
         "ext-mbstring": "*",
         "ext-random": "*",
         "ext-sysvsem": "*",
-        "bobv/latex-bundle": "7.3.2",
+        "bobv/latex-bundle": "7.3.3",
         "caxy/php-htmldiff": "0.1.17",
         "doctrine/collections": "3.1.1",
         "doctrine/dbal": "4.6.0",
