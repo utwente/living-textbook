@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df34164db78178395cbd7a4b2e2df207",
+    "content-hash": "42f948bba5141c0d7eee6ece6622cf0b",
     "packages": [
         {
             "name": "bobv/latex-bundle",
@@ -4723,16 +4723,16 @@
         },
         {
             "name": "sentry/sentry-symfony",
-            "version": "5.17.0",
+            "version": "5.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsentry/sentry-symfony.git",
-                "reference": "1209ceddd7b0d86fa10b9734bee424ad3fd496f4"
+                "reference": "867c1134d5be01b088851cb173696da3eb64c23f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsentry/sentry-symfony/zipball/1209ceddd7b0d86fa10b9734bee424ad3fd496f4",
-                "reference": "1209ceddd7b0d86fa10b9734bee424ad3fd496f4",
+                "url": "https://api.github.com/repos/getsentry/sentry-symfony/zipball/867c1134d5be01b088851cb173696da3eb64c23f",
+                "reference": "867c1134d5be01b088851cb173696da3eb64c23f",
                 "shasum": ""
             },
             "require": {
@@ -4809,7 +4809,7 @@
             ],
             "support": {
                 "issues": "https://github.com/getsentry/sentry-symfony/issues",
-                "source": "https://github.com/getsentry/sentry-symfony/tree/5.17.0"
+                "source": "https://github.com/getsentry/sentry-symfony/tree/5.17.1"
             },
             "funding": [
                 {
@@ -4821,8 +4821,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-19T14:41:16+00:00",
-            "published-time": "2026-11-19T14:44:57+00:00"
+            "time": "2026-12-09T17:26:21+00:00",
+            "published-time": "2026-12-09T17:30:25+00:00"
         },
         {
             "name": "stof/doctrine-extensions-bundle",
