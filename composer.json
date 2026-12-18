@@ -35,7 +35,7 @@
         "gedmo/doctrine-extensions": "3.22.2",
         "helios-ag/fm-elfinder-bundle": "14.0",
         "jms/serializer": "3.32.9",
-        "jms/serializer-bundle": "5.5.2",
+        "jms/serializer-bundle": "5.5.3",
         "league/html-to-markdown": "5.2.4",
         "nelmio/api-doc-bundle": "5.11.1",
         "nelmio/cors-bundle": "2.6.1",
